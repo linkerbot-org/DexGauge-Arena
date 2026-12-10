@@ -1,0 +1,1 @@
+"""VTLA-Bench Arena package."""

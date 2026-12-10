@@ -1,0 +1,117 @@
+"""Official NVIDIA Isaac Lab-Arena external plugin entry point for VTLA-Bench.
+
+Declared under ``[project.entry-points."isaaclab_arena.plugins"]`` in ``pyproject.toml``,
+allowing Arena runners (``policy_runner.py``, ``experiment_runner.py``) to discover
+``vtla_ar508_o6_tabletop`` without modifying upstream Isaac Lab-Arena.
+"""
+
+from __future__ import annotations
+
+import os
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any
+
+
+PLUGIN_NAME = "vtla_bench"
+ENVIRONMENT_NAME = "vtla_ar508_o6_tabletop"
+SUPPORTED_TACTILE_BACKENDS = ("vbd", "gaussian_proxy")
+DEFAULT_MANIFEST_PATH = Path(__file__).resolve().parents[2] / "assets" / "public_assets.lock.json"
+
+try:
+    from isaaclab_arena.assets.register import register_environment as _register_environment
+    from isaaclab_arena.environments.arena_environment_factory import (
+        ArenaEnvironmentCfg as _ArenaEnvironmentCfgBase,
+        ArenaEnvironmentFactory as _ArenaEnvironmentFactoryBase,
+    )
+
+    _ARENA_PLUGIN_AVAILABLE = True
+except Exception:
+    _ARENA_PLUGIN_AVAILABLE = False
+
+    @dataclass
+    class _ArenaEnvironmentCfgBase:  # type: ignore[no-redef]
+        pass
+
+    class _ArenaEnvironmentFactoryBase:  # type: ignore[no-redef]
+        @classmethod
+        def __class_getitem__(cls, _item: Any) -> type:
+            return cls
+
+    def _register_environment(cls: type) -> type:  # type: ignore[misc]
+        return cls
+
+
+@dataclass
+class VTLABenchAR508O6Cfg(_ArenaEnvironmentCfgBase):
+    """Configuration for the VTLA-Bench AR5-08 + O6 tactile tabletop grasp environment."""
+
+    manifest_path: str = ""
+    tactile_backend: str = "vbd"
+    enable_cameras: bool = True
+    tactile_mask_mode: str = "intact"
+    seed: int = 42
+
+
+def validate_plugin_cfg(cfg: VTLABenchAR508O6Cfg) -> None:
+    """Validate plugin configuration parameters (fail-closed)."""
+    if cfg.tactile_backend not in SUPPORTED_TACTILE_BACKENDS:
+        raise ValueError(f"unsupported_tactile_backend:{cfg.tactile_backend}")
+    if cfg.tactile_mask_mode not in ("intact", "masked"):
+        raise ValueError(f"unsupported_tactile_mask_mode:{cfg.tactile_mask_mode}")
+
+
+def resolve_manifest_path(explicit: str | Path | None = None) -> Path:
+    """Resolve the public asset manifest path from explicit arg, env var, or package default."""
+    if explicit:
+        return Path(explicit)
+    env_val = os.environ.get("VTLA_BENCH_MANIFEST", "").strip()
+    if env_val:
+        return Path(env_val)
+    return DEFAULT_MANIFEST_PATH
+
+
+@_register_environment
+class VTLABenchAR508O6Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508O6Cfg]):
+    """VTLA-Bench AR5-08 + O6 tabletop grasp environment factory."""
+
+    name: str = ENVIRONMENT_NAME
+
+    def build(self, cfg: VTLABenchAR508O6Cfg) -> Any:
+        """Build the ``IsaacLabArenaEnvironment`` instance from config."""
+        validate_plugin_cfg(cfg)
+        from isaaclab_arena.environments.isaaclab_arena_environment import IsaacLabArenaEnvironment
+        from isaaclab_arena.scene.scene import Scene
+
+        from vtla_bench_arena.embodiments.ar508_o6_embodiment import build_ar508_o6_right_embodiment
+        from vtla_bench_arena.remote_assets import PublicAssetManifest, VTLAPublicUsdSource
+        from vtla_bench_arena.scenes.tabletop_scene import build_evolabs_tabletop_scene
+        from vtla_bench_arena.tasks.tabletop_grasp_task import build_ar508_tabletop_grasp_task
+
+        manifest = PublicAssetManifest.load(resolve_manifest_path(cfg.manifest_path or None))
+        robot_usd = Path(VTLAPublicUsdSource(manifest.get("ar508_o6_right_rl")).to_local_usd_path())
+
+        embodiment = build_ar508_o6_right_embodiment(
+            robot_usd_path=robot_usd,
+            enable_cameras=bool(cfg.enable_cameras),
+            masked_tactile=(cfg.tactile_mask_mode == "masked"),
+        )
+        scene_bundle = build_evolabs_tabletop_scene()
+        task = build_ar508_tabletop_grasp_task()
+        return IsaacLabArenaEnvironment(
+            name=self.name,
+            embodiment=embodiment,
+            scene=Scene(assets=list(scene_bundle["assets"])),
+            task=task,
+        )
+
+
+def register_vtla_bench_plugin() -> dict[str, Any]:
+    """Return VTLA-Bench plugin metadata and Arena registration status."""
+    return {
+        "plugin": PLUGIN_NAME,
+        "environment": ENVIRONMENT_NAME,
+        "tactile_backends": SUPPORTED_TACTILE_BACKENDS,
+        "registered": _ARENA_PLUGIN_AVAILABLE,
+        "environment_cls": VTLABenchAR508O6Environment,
+    }

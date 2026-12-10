@@ -1,0 +1,4 @@
+[submodule "submodules/IsaacLab-Arena"]
+	path = submodules/IsaacLab-Arena
+	url = https://github.com/isaac-sim/IsaacLab-Arena.git
+	branch = release/0.4.0

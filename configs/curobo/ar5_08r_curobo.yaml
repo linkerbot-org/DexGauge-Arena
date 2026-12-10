@@ -1,0 +1,70 @@
+## AR5-5_08R 右臂 7-DoF cuRobo 2.0 运动学配置模板（供 Arena Relations IK 可达性校验）
+## URDF 路径由 isaaclab_arena_curobo.utils.robot_cfg_utils 在运行时注入，零硬编码个人绝对路径。
+robot_cfg:
+  kinematics:
+    format_version: 2.0
+    urdf_path: "config/teleop/ar5_08r_kinematics.urdf"
+    asset_root_path: "."
+    base_link: "AR5-5_08R-W4C4A6-ZY2_base"
+    tool_frames:
+      - "AR5-5_08R-W4C4A6-ZY2_flan_link"
+    load_meshes: false
+    collision_link_names:
+      - "AR5-5_08R-W4C4A6-ZY2_link1"
+      - "AR5-5_08R-W4C4A6-ZY2_link2"
+      - "AR5-5_08R-W4C4A6-ZY2_link3"
+      - "AR5-5_08R-W4C4A6-ZY2_link4"
+      - "AR5-5_08R-W4C4A6-ZY2_link5"
+      - "AR5-5_08R-W4C4A6-ZY2_link6"
+      - "AR5-5_08R-W4C4A6-ZY2_link7"
+      - "AR5-5_08R-W4C4A6-ZY2_flan_link"
+    collision_spheres:
+      AR5-5_08R-W4C4A6-ZY2_link1:
+        - center: [0.0, 0.0, 0.08]
+          radius: 0.065
+      AR5-5_08R-W4C4A6-ZY2_link2:
+        - center: [0.0, 0.0, 0.16]
+          radius: 0.06
+      AR5-5_08R-W4C4A6-ZY2_link3:
+        - center: [0.0, 0.0, 0.0]
+          radius: 0.055
+      AR5-5_08R-W4C4A6-ZY2_link4:
+        - center: [0.0, 0.0, 0.14]
+          radius: 0.05
+      AR5-5_08R-W4C4A6-ZY2_link5:
+        - center: [0.0, 0.0, 0.0]
+          radius: 0.045
+      AR5-5_08R-W4C4A6-ZY2_link6:
+        - center: [0.0, 0.0, 0.0]
+          radius: 0.045
+      AR5-5_08R-W4C4A6-ZY2_link7:
+        - center: [0.0, 0.0, 0.04]
+          radius: 0.045
+      AR5-5_08R-W4C4A6-ZY2_flan_link:
+        - center: [0.0, 0.0, 0.0]
+          radius: 0.04
+    collision_sphere_buffer: 0.005
+    self_collision_ignore:
+      AR5-5_08R-W4C4A6-ZY2_link1: ["AR5-5_08R-W4C4A6-ZY2_link2"]
+      AR5-5_08R-W4C4A6-ZY2_link2: ["AR5-5_08R-W4C4A6-ZY2_link3"]
+      AR5-5_08R-W4C4A6-ZY2_link3: ["AR5-5_08R-W4C4A6-ZY2_link4"]
+      AR5-5_08R-W4C4A6-ZY2_link4: ["AR5-5_08R-W4C4A6-ZY2_link5"]
+      AR5-5_08R-W4C4A6-ZY2_link5: ["AR5-5_08R-W4C4A6-ZY2_link6", "AR5-5_08R-W4C4A6-ZY2_link7", "AR5-5_08R-W4C4A6-ZY2_flan_link"]
+      AR5-5_08R-W4C4A6-ZY2_link6: ["AR5-5_08R-W4C4A6-ZY2_link7", "AR5-5_08R-W4C4A6-ZY2_flan_link"]
+      AR5-5_08R-W4C4A6-ZY2_link7: ["AR5-5_08R-W4C4A6-ZY2_flan_link"]
+    self_collision_buffer: {}
+    use_global_cumul: true
+    cspace:
+      joint_names:
+        - "AR5-5_08R-W4C4A6-ZY2_joint_1"
+        - "AR5-5_08R-W4C4A6-ZY2_joint_2"
+        - "AR5-5_08R-W4C4A6-ZY2_joint_3"
+        - "AR5-5_08R-W4C4A6-ZY2_joint_4"
+        - "AR5-5_08R-W4C4A6-ZY2_joint_5"
+        - "AR5-5_08R-W4C4A6-ZY2_joint_6"
+        - "AR5-5_08R-W4C4A6-ZY2_joint_7"
+      default_joint_position: [0.01295, 0.74222, -0.14676, 1.38373, 1.49189, 0.20605, 0.13090]
+      null_space_weight: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      cspace_distance_weight: [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]
+      max_jerk: 500.0
+      max_acceleration: 15.0
