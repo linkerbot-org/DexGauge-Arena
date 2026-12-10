@@ -2,7 +2,8 @@
 
 Declared under ``[project.entry-points."isaaclab_arena.plugins"]`` in ``pyproject.toml``,
 allowing Arena runners (``policy_runner.py``, ``experiment_runner.py``) to discover
-``vtla_ar508_o6_tabletop`` without modifying upstream Isaac Lab-Arena.
+``vtla_ar508_o6_tabletop`` and ``vtla_ar508_l20_tabletop`` without modifying upstream
+Isaac Lab-Arena.
 """
 
 from __future__ import annotations
@@ -15,6 +16,7 @@ from typing import Any
 
 PLUGIN_NAME = "vtla_bench"
 ENVIRONMENT_NAME = "vtla_ar508_o6_tabletop"
+L20_ENVIRONMENT_NAME = "vtla_ar508_l20_tabletop"
 SUPPORTED_TACTILE_BACKENDS = ("vbd", "gaussian_proxy")
 DEFAULT_MANIFEST_PATH = Path(__file__).resolve().parents[2] / "assets" / "public_assets.lock.json"
 
@@ -53,12 +55,26 @@ class VTLABenchAR508O6Cfg(_ArenaEnvironmentCfgBase):
     seed: int = 42
 
 
-def validate_plugin_cfg(cfg: VTLABenchAR508O6Cfg) -> None:
+@dataclass
+class VTLABenchAR508L20Cfg(_ArenaEnvironmentCfgBase):
+    """Configuration for the VTLA-Bench AR5-08 + L20 bimanual dexterous tabletop environment."""
+
+    manifest_path: str = ""
+    mode: str = "bimanual"
+    tactile_backend: str = "vbd"
+    enable_cameras: bool = False
+    tactile_mask_mode: str = "intact"
+    seed: int = 42
+
+
+def validate_plugin_cfg(cfg: VTLABenchAR508O6Cfg | VTLABenchAR508L20Cfg) -> None:
     """Validate plugin configuration parameters (fail-closed)."""
     if cfg.tactile_backend not in SUPPORTED_TACTILE_BACKENDS:
         raise ValueError(f"unsupported_tactile_backend:{cfg.tactile_backend}")
     if cfg.tactile_mask_mode not in ("intact", "masked"):
         raise ValueError(f"unsupported_tactile_mask_mode:{cfg.tactile_mask_mode}")
+    if isinstance(cfg, VTLABenchAR508L20Cfg) and cfg.mode not in ("bimanual", "right"):
+        raise ValueError(f"unsupported_l20_mode:{cfg.mode}")
 
 
 def resolve_manifest_path(explicit: str | Path | None = None) -> Path:
@@ -106,12 +122,50 @@ class VTLABenchAR508O6Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508O6C
         )
 
 
+@_register_environment
+class VTLABenchAR508L20Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508L20Cfg]):
+    """VTLA-Bench AR5-08 + L20 bimanual 46-DoF tabletop grasp environment factory."""
+
+    name: str = L20_ENVIRONMENT_NAME
+
+    def build(self, cfg: VTLABenchAR508L20Cfg) -> Any:
+        """Build the bimanual L20 ``IsaacLabArenaEnvironment`` instance from config."""
+        validate_plugin_cfg(cfg)
+        from isaaclab_arena.environments.isaaclab_arena_environment import IsaacLabArenaEnvironment
+        from isaaclab_arena.scene.scene import Scene
+
+        from vtla_bench_arena.embodiments.ar508_l20_embodiment import build_ar508_l20_embodiment
+        from vtla_bench_arena.remote_assets import PublicAssetManifest, VTLAPublicUsdSource
+        from vtla_bench_arena.scenes.tabletop_scene import build_evolabs_tabletop_scene
+        from vtla_bench_arena.tasks.tabletop_grasp_task import build_ar508_tabletop_grasp_task
+
+        manifest = PublicAssetManifest.load(resolve_manifest_path(cfg.manifest_path or None))
+        robot_usd = Path(VTLAPublicUsdSource(manifest.get("ar508_l20_bimanual")).to_local_usd_path())
+
+        embodiment = build_ar508_l20_embodiment(
+            robot_usd_path=robot_usd,
+            mode=cfg.mode,
+            enable_cameras=bool(cfg.enable_cameras),
+            masked_tactile=(cfg.tactile_mask_mode == "masked"),
+        )
+        scene_bundle = build_evolabs_tabletop_scene()
+        task = build_ar508_tabletop_grasp_task()
+        return IsaacLabArenaEnvironment(
+            name=self.name,
+            embodiment=embodiment,
+            scene=Scene(assets=list(scene_bundle["assets"])),
+            task=task,
+        )
+
+
 def register_vtla_bench_plugin() -> dict[str, Any]:
     """Return VTLA-Bench plugin metadata and Arena registration status."""
     return {
         "plugin": PLUGIN_NAME,
         "environment": ENVIRONMENT_NAME,
+        "environments": (ENVIRONMENT_NAME, L20_ENVIRONMENT_NAME),
         "tactile_backends": SUPPORTED_TACTILE_BACKENDS,
         "registered": _ARENA_PLUGIN_AVAILABLE,
         "environment_cls": VTLABenchAR508O6Environment,
+        "l20_environment_cls": VTLABenchAR508L20Environment,
     }

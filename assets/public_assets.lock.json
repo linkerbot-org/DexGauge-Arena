@@ -1,10 +1,10 @@
 {
   "schema": "evolabs.vtla_bench.public_assets.v1",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "benchmark_url": "https://bench.luban.tech",
   "hf_dataset_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-assets",
   "hf_revision": "3ee060fdf1bd299e60090b08637ff4f8ba1efb9c",
-  "hosting_notes": "已托管于公开 Hugging Face Dataset luban-arena/vtla-bench-assets（锁定 commit 3ee060fdf1bd299e60090b08637ff4f8ba1efb9c），并保留 assets.bench.luban.tech 镜像回退；所有外部用户可通过 VTLAPublicUsdSource 自动拉取并校验 SHA-256。",
+  "hosting_notes": "Hosted on Hugging Face Dataset luban-arena/vtla-bench-assets with SHA-256 verification and assets.bench.luban.tech mirror fallback. ar508_o6_right_rl and l20_vbd_10fingers_medium are pinned at 3ee060fdf1bd299e60090b08637ff4f8ba1efb9c; ar508_l20_bimanual and 3 flattened tabletop parts track main pending v0.4.1 dataset revision pin.",
   "assets": {
     "ar508_o6_right_rl": {
       "rel_path": "robots/ar508_o6_right_rl/ar508_o6_right_rl.usd",
@@ -14,6 +14,14 @@
       "hf_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-assets/resolve/3ee060fdf1bd299e60090b08637ff4f8ba1efb9c/robots/ar508_o6_right_rl/ar508_o6_right_rl.usd",
       "mirror_url": "https://assets.bench.luban.tech/vtla-bench/v0.4/robots/ar508_o6_right_rl/ar508_o6_right_rl.usd"
     },
+    "ar508_l20_bimanual": {
+      "rel_path": "robots/ar508_l20_bimanual/ar508_l20_bimanual.usdc",
+      "repo_rel_path": "robots/ar508_l20_bimanual/ar508_l20_bimanual.usdc",
+      "size_bytes": 12978725,
+      "sha256": "2e47e2e573de111023e59c7231e2a2205333a234625660682ba60d19308f9058",
+      "hf_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-assets/resolve/main/robots/ar508_l20_bimanual/ar508_l20_bimanual.usdc",
+      "mirror_url": "https://assets.bench.luban.tech/vtla-bench/v0.4/robots/ar508_l20_bimanual/ar508_l20_bimanual.usdc"
+    },
     "l20_vbd_10fingers_medium": {
       "rel_path": "tactile/l20_vbd_10fingers_medium.npz",
       "repo_rel_path": "tactile/l20_vbd_10fingers_medium.npz",
@@ -21,6 +29,30 @@
       "sha256": "3ffde86d469d8940056c0787cff0b70e63952b75a9a6790d1f45091f2a5ac492",
       "hf_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-assets/resolve/3ee060fdf1bd299e60090b08637ff4f8ba1efb9c/tactile/l20_vbd_10fingers_medium.npz",
       "mirror_url": "https://assets.bench.luban.tech/vtla-bench/v0.4/tactile/l20_vbd_10fingers_medium.npz"
+    },
+    "mimic-o6-tennis-ball": {
+      "rel_path": "parts/mimic-o6-tennis-ball/part.usdc",
+      "repo_rel_path": "parts/mimic-o6-tennis-ball/part.usdc",
+      "size_bytes": 1184969,
+      "sha256": "2dbc4af7e3b68bc783fb381334c2f0266a24664714b363de2ca584d0c88766da",
+      "hf_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-assets/resolve/main/parts/mimic-o6-tennis-ball/part.usdc",
+      "mirror_url": "https://assets.bench.luban.tech/vtla-bench/v0.4/parts/mimic-o6-tennis-ball/part.usdc"
+    },
+    "evolabs-screw-jar-80": {
+      "rel_path": "parts/evolabs-screw-jar-80/part.usdc",
+      "repo_rel_path": "parts/evolabs-screw-jar-80/part.usdc",
+      "size_bytes": 3736420,
+      "sha256": "a9ca71696513081e9b3024a21ea02905b702046cc60c065a9332a67256c0b99a",
+      "hf_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-assets/resolve/main/parts/evolabs-screw-jar-80/part.usdc",
+      "mirror_url": "https://assets.bench.luban.tech/vtla-bench/v0.4/parts/evolabs-screw-jar-80/part.usdc"
+    },
+    "evolabs-snack-box-213": {
+      "rel_path": "parts/evolabs-snack-box-213/part.usdc",
+      "repo_rel_path": "parts/evolabs-snack-box-213/part.usdc",
+      "size_bytes": 5018,
+      "sha256": "243a621ba01e8c02a09ef6e5b123ab2e354ec535d2a8f29c655ecbbba1b09831",
+      "hf_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-assets/resolve/main/parts/evolabs-snack-box-213/part.usdc",
+      "mirror_url": "https://assets.bench.luban.tech/vtla-bench/v0.4/parts/evolabs-snack-box-213/part.usdc"
     }
   }
 }

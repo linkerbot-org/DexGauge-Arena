@@ -12,10 +12,17 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+from vtla_bench_arena.embodiments.ar508_l20_embodiment import (
+    L20_BIMANUAL_46DOF_JOINTS,
+    L20_LIFT_INIT_POS,
+    L20_RIGHT_23DOF_JOINTS,
+)
 from vtla_bench_arena.plugin import (
     DEFAULT_MANIFEST_PATH,
     ENVIRONMENT_NAME,
+    L20_ENVIRONMENT_NAME,
     PLUGIN_NAME,
+    VTLABenchAR508L20Cfg,
     VTLABenchAR508O6Cfg,
     register_vtla_bench_plugin,
     validate_plugin_cfg,
@@ -109,11 +116,31 @@ def test_arena_plugin_entrypoint_and_public_manifest() -> None:
     info = register_vtla_bench_plugin()
     assert info["plugin"] == PLUGIN_NAME
     assert info["environment"] == ENVIRONMENT_NAME
+    assert set(info["environments"]) == {ENVIRONMENT_NAME, L20_ENVIRONMENT_NAME}
+
+    l20_cfg = VTLABenchAR508L20Cfg()
+    validate_plugin_cfg(l20_cfg)
+    with pytest.raises(ValueError, match="unsupported_l20_mode"):
+        validate_plugin_cfg(VTLABenchAR508L20Cfg(mode="invalid"))
+    assert len(L20_BIMANUAL_46DOF_JOINTS) == 46
+    assert len(L20_RIGHT_23DOF_JOINTS) == 23
+    assert abs(L20_LIFT_INIT_POS - 0.296) < 1e-6
 
     manifest = PublicAssetManifest.load(DEFAULT_MANIFEST_PATH)
-    assert "ar508_o6_right_rl" in manifest.assets
-    assert "l20_vbd_10fingers_medium" in manifest.assets
-    assert "luban-arena/vtla-bench-assets" in manifest.get("ar508_o6_right_rl").hf_url
+    expected_ids = {
+        "ar508_o6_right_rl",
+        "ar508_l20_bimanual",
+        "l20_vbd_10fingers_medium",
+        "mimic-o6-tennis-ball",
+        "evolabs-screw-jar-80",
+        "evolabs-snack-box-213",
+    }
+    assert expected_ids.issubset(set(manifest.assets.keys()))
+    for aid, spec in manifest.assets.items():
+        assert len(spec.sha256) == 64, aid
+        assert spec.size_bytes > 0, aid
+        assert "luban-arena/vtla-bench-assets" in spec.hf_url, aid
+        assert spec.repo_rel_path == spec.rel_path, aid
 
 
 def test_remote_usd_source_download_fallback_and_sha256_check(tmp_path: Path) -> None:
