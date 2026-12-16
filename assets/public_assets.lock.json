@@ -4,6 +4,14 @@
   "benchmark_url": "https://bench.luban.tech",
   "hf_dataset_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-assets",
   "hf_revision": "cf2f65e907c5a5a0c195d657ce5020669d1086ee",
+  "training_dataset": {
+    "hf_url": "https://huggingface.co/datasets/luban-arena/vtla-bench-dataset",
+    "hf_revision": "8fe77bf357517146ceeaead9093466a1e4f3e56a",
+    "modelscope_url": "https://modelscope.cn/datasets/luban-arena/vtla-bench-dataset/",
+    "embodiments": ["ar508_l20", "ar508_o6"],
+    "tasks": ["S1", "S2", "S3", "S4", "S5", "S6", "S7"],
+    "total_episodes": 700
+  },
   "hosting_notes": "All 6 public assets (ar508_o6_right_rl, ar508_l20_bimanual, l20_vbd_10fingers_medium, and 3 flattened tabletop parts) are pinned on Hugging Face Dataset luban-arena/vtla-bench-assets at commit cf2f65e907c5a5a0c195d657ce5020669d1086ee with SHA-256 verification and assets.bench.luban.tech mirror fallback.",
   "assets": {
     "ar508_o6_right_rl": {
