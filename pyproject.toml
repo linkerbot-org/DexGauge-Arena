@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vtla-bench-arena"
 version = "0.4.0"
-description = "VTLA-Bench external plugin for NVIDIA Isaac Lab-Arena with pure upstream Newton 1.6.1 VBD elastomer tactile sensing."
+description = "DexGauge-Arena brings LinkerHand O6 and L20 dexterous manipulation to NVIDIA Isaac Lab-Arena with Newton VBD tactile sensing."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12,<3.13"
@@ -14,6 +14,11 @@ dependencies = [
     "pillow>=10.0",
     "pyyaml>=6.0",
 ]
+
+[project.urls]
+Repository = "https://github.com/linkerbot-org/DexGauge-Arena"
+Benchmark = "https://github.com/linkerbot-org/DexGauge"
+Leaderboard = "https://bench.luban.tech"
 
 [project.optional-dependencies]
 test = [

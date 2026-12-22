@@ -1,1 +1,1 @@
-"""VTLA-Bench Arena package."""
+"""DexGauge-Arena package."""

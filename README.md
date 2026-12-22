@@ -1,12 +1,15 @@
-# VTLA-Bench on NVIDIA Isaac Lab-Arena
+# LinkerBot DexGauge-Arena
 
-[![Website](https://img.shields.io/badge/Benchmark-bench.luban.tech-blue)](https://bench.luban.tech)
-[![Assets](https://img.shields.io/badge/HF%20Assets-luban--arena%2Fvtla--bench--assets-yellow)](https://huggingface.co/datasets/luban-arena/vtla-bench-assets)
-[![HF Dataset](https://img.shields.io/badge/HF%20Dataset-luban--arena%2Fvtla--bench--dataset-orange)](https://huggingface.co/datasets/luban-arena/vtla-bench-dataset)
-[![ModelScope](https://img.shields.io/badge/ModelScope-luban--arena%2Fvtla--bench--dataset-purple)](https://modelscope.cn/datasets/luban-arena/vtla-bench-dataset/)
+[![Benchmark](https://img.shields.io/badge/Benchmark-DexGauge-204E79)][benchmark]
+[![Leaderboard](https://img.shields.io/badge/Leaderboard-bench.luban.tech-0f766e)][leaderboard]
+[![HF Assets](https://img.shields.io/badge/HF%20Assets-DexGaugeAsset-d97706)][assets]
+[![HF Dataset](https://img.shields.io/badge/HF%20Dataset-DexGaugeDataset-f59e0b)][dataset]
+[![ModelScope](https://img.shields.io/badge/ModelScope-DexGaugeDataset-6366f1)][modelscope]
 [![License](https://img.shields.io/badge/License-Apache--2.0-green)](LICENSE)
 
-**VTLA-Bench** is a vision-tactile-language-action (VTLA) dexterous manipulation benchmark integrated with **NVIDIA Isaac Lab-Arena** via the official external plugin architecture (`isaaclab_arena.plugins`), featuring physically grounded **Newton VBD tetrahedral elastomer tactile sensing** without synthetic 2D Gaussian blur.
+**DexGauge-Arena** connects [LinkerBot DexGauge][benchmark] to [NVIDIA Isaac Lab-Arena][upstream] through the `isaaclab_arena.plugins` entry point. It provides two tabletop environments for the ROKAE AR5-08 with LinkerHand O6 and L20 hands. Newton VBD simulates the deformation of the fingertip pads and the resulting tactile signals.
+
+Use the [main DexGauge repository][benchmark] for the seven benchmark tasks, policy baselines and [leaderboard][leaderboard] submissions.
 
 ## Highlights
 
@@ -20,16 +23,13 @@
   - `vtla_ar508_o6_tabletop`: AR5-08 right arm (7-DoF) + O6 dexterous hand (6 active DoFs, passive mimic followers) with `10x4` tactile arrays.
   - `vtla_ar508_l20_tabletop`: AR5-08 bimanual arms + L20 dexterous hands (**46 active DoFs** bimanual / 23-DoF right-arm mode, 10 distal fingertips) with `12x6` VBD elastomer meshes; verified on RTX 5080 (`num_envs=2`, 46/46 active joints matched, 10/10 distal bodies matched, all finite).
 - **Automatic Public Asset Fetching (`UsdSource` + SHA-256)**:
-  - All self-contained public robot USDs (`ar508_o6_right_rl.usd`, `ar508_l20_bimanual.usdc`), L20 10-finger VBD tetrahedral meshes (`l20_vbd_10fingers_medium.npz`), and tabletop grasp parts (`mimic-o6-tennis-ball`, `evolabs-screw-jar-80`, `evolabs-snack-box-213`) are pinned on [Hugging Face (`luban-arena/vtla-bench-assets`)](https://huggingface.co/datasets/luban-arena/vtla-bench-assets) at revision `cf2f65e907c5a5a0c195d657ce5020669d1086ee` and fetched automatically with SHA-256 verification by `VTLAPublicUsdSource`.
+  - All self-contained public robot USDs (`ar508_o6_right_rl.usd`, `ar508_l20_bimanual.usdc`), L20 10-finger VBD tetrahedral meshes (`l20_vbd_10fingers_medium.npz`), and tabletop grasp parts (`mimic-o6-tennis-ball`, `evolabs-screw-jar-80`, `evolabs-snack-box-213`) are hosted in [DexGaugeAsset][assets]. The [asset manifest](assets/public_assets.lock.json) pins the revision and SHA-256 digest for each file. The [asset loader](src/vtla_bench_arena/remote_assets.py) downloads missing files on demand and verifies their contents.
 - **Tactile Domain Randomization & Replay**:
   - Includes `TactileResponseVariation` for per-environment tactile sensitivity, taxel dropout, noise, and baseline drift randomization compatible with `RecordedVariationReplay`.
 
 ## Public Training Dataset (700 Episodes · S1–S7)
 
-Expert demonstrations with synchronized RGB, proprioception, actions, stage annotations, and tactile arrays are publicly hosted on both **Hugging Face** and **ModelScope** (mirror for fast downloads in mainland China):
-
-- **Hugging Face**: https://huggingface.co/datasets/luban-arena/vtla-bench-dataset
-- **ModelScope**: https://modelscope.cn/datasets/luban-arena/vtla-bench-dataset/
+[DexGaugeDataset on Hugging Face][dataset] and its [ModelScope mirror][modelscope] provide expert demonstrations with synchronized RGB, proprioception, actions, stage annotations and tactile arrays.
 
 | Task | Slug | AR5-08 + L20 (root) | AR5-08 + O6 (`o6/`) | Description |
 |---|---|---:|---:|---|
@@ -44,10 +44,10 @@ Expert demonstrations with synchronized RGB, proprioception, actions, stage anno
 
 ```bash
 # Download from Hugging Face
-huggingface-cli download --repo-type dataset luban-arena/vtla-bench-dataset --local-dir ./vtla-bench-dataset
+hf download luban-arena/DexGaugeDataset --repo-type dataset --local-dir ./DexGaugeDataset
 
 # Or download from ModelScope
-modelscope download --dataset luban-arena/vtla-bench-dataset --local_dir ./vtla-bench-dataset
+modelscope download luban-arena/DexGaugeDataset --repo-type dataset --local-dir ./DexGaugeDataset
 ```
 
 ## Quickstart
@@ -55,19 +55,21 @@ modelscope download --dataset luban-arena/vtla-bench-dataset --local_dir ./vtla-
 ### 1. Clone and Build
 
 ```bash
-git clone --recursive https://github.com/luban-arena/vtla-bench-arena.git
-cd vtla-bench-arena
-docker build -f docker/Dockerfile -t vtla-bench-arena:v0.4.0 .
+git clone --recursive https://github.com/linkerbot-org/DexGauge-Arena.git
+cd DexGauge-Arena
+docker build -f docker/Dockerfile -t dexgauge-arena:v0.4.0 .
 ```
 
 ### 2. Run a Zero-Action Rollout via Isaac Lab-Arena
+
+The environment IDs keep their `vtla_` prefix so existing rollout commands continue to work.
 
 ```bash
 # Single-arm AR5-08 + O6 dexterous hand
 docker run --rm --gpus all -e ACCEPT_EULA=Y \
   --workdir /opt/arena \
   --entrypoint /workspace/isaaclab/isaaclab.sh \
-  vtla-bench-arena:v0.4.0 \
+  dexgauge-arena:v0.4.0 \
   -p isaaclab_arena/evaluation/policy_runner.py \
   --viz none \
   --policy_type zero_action \
@@ -78,7 +80,7 @@ docker run --rm --gpus all -e ACCEPT_EULA=Y \
 docker run --rm --gpus all -e ACCEPT_EULA=Y \
   --workdir /opt/arena \
   --entrypoint /workspace/isaaclab/isaaclab.sh \
-  vtla-bench-arena:v0.4.0 \
+  dexgauge-arena:v0.4.0 \
   -p isaaclab_arena/evaluation/policy_runner.py \
   --viz none \
   --policy_type zero_action \
@@ -90,7 +92,7 @@ docker run --rm --gpus all -e ACCEPT_EULA=Y \
 
 ```bash
 docker run --rm --gpus all \
-  vtla-bench-arena:v0.4.0 \
+  dexgauge-arena:v0.4.0 \
   python /workspace/vtla_bench_arena/scripts/verify_vbd_tactile_arena.py \
   --out-json /tmp/vbd_arena_verify.json
 ```
@@ -101,14 +103,13 @@ docker run --rm --gpus all \
 PYTHONPATH=src pytest -q tests/
 ```
 
-## Links
-
-- **Benchmark & Leaderboard**: https://bench.luban.tech
-- **Public Simulation Assets**: https://huggingface.co/datasets/luban-arena/vtla-bench-assets
-- **Public Training Dataset (HF)**: https://huggingface.co/datasets/luban-arena/vtla-bench-dataset
-- **Public Training Dataset (ModelScope)**: https://modelscope.cn/datasets/luban-arena/vtla-bench-dataset/
-- **Upstream Framework**: https://github.com/isaac-sim/IsaacLab-Arena
-
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+See [LICENSE](LICENSE) for the Apache 2.0 license.
+
+[benchmark]: https://github.com/linkerbot-org/DexGauge
+[leaderboard]: https://bench.luban.tech
+[assets]: https://huggingface.co/datasets/luban-arena/DexGaugeAsset
+[dataset]: https://huggingface.co/datasets/luban-arena/DexGaugeDataset
+[modelscope]: https://modelscope.cn/datasets/luban-arena/DexGaugeDataset
+[upstream]: https://github.com/isaac-sim/IsaacLab-Arena

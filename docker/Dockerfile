@@ -1,9 +1,9 @@
-# VTLA-Bench External NVIDIA Isaac Lab-Arena Plugin Dockerfile
+# DexGauge-Arena plugin for NVIDIA Isaac Lab-Arena
 # Follows NVIDIA's official "Arena in Your Repository" layout.
 #
 # Build from the repository root:
 #   git submodule update --init --recursive
-#   docker build -f docker/Dockerfile -t vtla-bench-arena:v0.4.0 .
+#   docker build -f docker/Dockerfile -t dexgauge-arena:v0.4.0 .
 
 FROM nvcr.io/nvidia/isaac-lab:3.0.0
 
@@ -11,7 +11,7 @@ FROM nvcr.io/nvidia/isaac-lab:3.0.0
 COPY --chown=isaaclab:isaaclab submodules/IsaacLab-Arena /opt/arena
 RUN /opt/arena/docker/external_project/install_arena.sh
 
-# 2. Install VTLA-Bench Arena plugin (registers isaaclab_arena.plugins entry point)
+# 2. Install DexGauge-Arena plugin (registers isaaclab_arena.plugins entry point)
 COPY --chown=isaaclab:isaaclab pyproject.toml /workspace/vtla_bench_arena/pyproject.toml
 COPY --chown=isaaclab:isaaclab src /workspace/vtla_bench_arena/src
 COPY --chown=isaaclab:isaaclab assets /workspace/vtla_bench_arena/assets

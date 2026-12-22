@@ -1,4 +1,4 @@
-"""Official NVIDIA Isaac Lab-Arena external plugin entry point for VTLA-Bench.
+"""DexGauge-Arena plugin entry point for NVIDIA Isaac Lab-Arena.
 
 Declared under ``[project.entry-points."isaaclab_arena.plugins"]`` in ``pyproject.toml``,
 allowing Arena runners (``policy_runner.py``, ``experiment_runner.py``) to discover
@@ -46,7 +46,7 @@ except Exception:
 
 @dataclass
 class VTLABenchAR508O6Cfg(_ArenaEnvironmentCfgBase):
-    """Configuration for the VTLA-Bench AR5-08 + O6 tactile tabletop grasp environment."""
+    """Configuration for the DexGauge AR5-08 + O6 tactile tabletop grasp environment."""
 
     manifest_path: str = ""
     tactile_backend: str = "vbd"
@@ -57,7 +57,7 @@ class VTLABenchAR508O6Cfg(_ArenaEnvironmentCfgBase):
 
 @dataclass
 class VTLABenchAR508L20Cfg(_ArenaEnvironmentCfgBase):
-    """Configuration for the VTLA-Bench AR5-08 + L20 bimanual dexterous tabletop environment."""
+    """Configuration for the DexGauge AR5-08 + L20 bimanual dexterous tabletop environment."""
 
     manifest_path: str = ""
     mode: str = "bimanual"
@@ -89,7 +89,7 @@ def resolve_manifest_path(explicit: str | Path | None = None) -> Path:
 
 @_register_environment
 class VTLABenchAR508O6Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508O6Cfg]):
-    """VTLA-Bench AR5-08 + O6 tabletop grasp environment factory."""
+    """DexGauge AR5-08 + O6 tabletop grasp environment factory."""
 
     name: str = ENVIRONMENT_NAME
 
@@ -124,7 +124,7 @@ class VTLABenchAR508O6Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508O6C
 
 @_register_environment
 class VTLABenchAR508L20Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508L20Cfg]):
-    """VTLA-Bench AR5-08 + L20 bimanual 46-DoF tabletop grasp environment factory."""
+    """DexGauge AR5-08 + L20 bimanual 46-DoF tabletop grasp environment factory."""
 
     name: str = L20_ENVIRONMENT_NAME
 
@@ -159,7 +159,7 @@ class VTLABenchAR508L20Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508L2
 
 
 def register_vtla_bench_plugin() -> dict[str, Any]:
-    """Return VTLA-Bench plugin metadata and Arena registration status."""
+    """Return DexGauge plugin metadata and Arena registration status."""
     return {
         "plugin": PLUGIN_NAME,
         "environment": ENVIRONMENT_NAME,

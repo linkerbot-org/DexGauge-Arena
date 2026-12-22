@@ -1,4 +1,4 @@
-"""Lightweight contract types and joint layout constants for VTLA-Bench Arena."""
+"""Lightweight contract types and joint layout constants for DexGauge-Arena."""
 
 from __future__ import annotations
 

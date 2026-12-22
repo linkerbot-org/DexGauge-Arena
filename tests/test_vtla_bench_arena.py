@@ -1,9 +1,10 @@
-"""Offline unit tests for VTLA-Bench VBD elastomer tactile engine and Arena plugin."""
+"""Offline unit tests for DexGauge VBD elastomer tactile engine and Arena plugin."""
 
 from __future__ import annotations
 
 import hashlib
 import http.server
+import json
 import socketserver
 import threading
 import tomllib
@@ -126,6 +127,11 @@ def test_arena_plugin_entrypoint_and_public_manifest() -> None:
     assert len(L20_RIGHT_23DOF_JOINTS) == 23
     assert abs(L20_LIFT_INIT_POS - 0.296) < 1e-6
 
+    lock = json.loads(DEFAULT_MANIFEST_PATH.read_text("utf-8"))
+    assert lock["hf_dataset_url"] == "https://huggingface.co/datasets/luban-arena/DexGaugeAsset"
+    training = lock["training_dataset"]
+    assert training["hf_url"] == "https://huggingface.co/datasets/luban-arena/DexGaugeDataset"
+    assert training["modelscope_url"] == "https://modelscope.cn/datasets/luban-arena/DexGaugeDataset"
     manifest = PublicAssetManifest.load(DEFAULT_MANIFEST_PATH)
     expected_ids = {
         "ar508_o6_right_rl",
@@ -139,14 +145,14 @@ def test_arena_plugin_entrypoint_and_public_manifest() -> None:
     for aid, spec in manifest.assets.items():
         assert len(spec.sha256) == 64, aid
         assert spec.size_bytes > 0, aid
-        assert "luban-arena/vtla-bench-assets" in spec.hf_url, aid
+        assert spec.hf_url == f"{lock['hf_dataset_url']}/resolve/{lock['hf_revision']}/{spec.repo_rel_path}", aid
         assert spec.repo_rel_path == spec.rel_path, aid
 
 
 def test_remote_usd_source_download_fallback_and_sha256_check(tmp_path: Path) -> None:
     web_root = tmp_path / "www"
     web_root.mkdir()
-    payload = b"vtla-bench-public-usd-payload"
+    payload = b"public-usd-payload"
     good_sha = hashlib.sha256(payload).hexdigest()
     (web_root / "robot.usd").write_bytes(payload)
 

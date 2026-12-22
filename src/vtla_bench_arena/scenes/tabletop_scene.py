@@ -1,6 +1,6 @@
 """Evolabs 桌面工作台背景与可抓物体资产（零外部 Nucleus 依赖，适配 Arena v0.4.0 Scene）。
 
-桌面几何与抓取球参数与 ``VTLA-Bench tabletop grasp reference geometry``
+桌面几何与抓取球参数与 ``DexGauge tabletop grasp reference geometry``
 及 ``deploy/workcells/ar508_o6/manifest.json`` 严格对齐。
 """
 

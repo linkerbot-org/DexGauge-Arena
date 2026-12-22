@@ -1,10 +1,10 @@
-"""VTLA-Bench 对外公开资产拉取器（兼容 NVIDIA IsaacLab-Arena ``UsdSource`` 与 SHA-256 强校验）。
+"""DexGauge 对外公开资产拉取器（兼容 NVIDIA IsaacLab-Arena ``UsdSource`` 与 SHA-256 强校验）。
 
 解析优先级（本地优先，缺失自动拉取）：
 1. 本地路径覆盖：``VTLA_BENCH_ASSET_ROOT`` 环境变量或调用方传入的 ``local_roots``（如本仓路径）；
 2. 本地缓存目录：``VTLA_BENCH_CACHE_DIR``（默认 ``~/.cache/vtla_bench_arena``）；
-3. 远端按序拉取：优先 Hugging Face Dataset 锁定 revision URL，失败回退至
-   ``https://assets.bench.luban.tech/...`` 镜像直链；下载过程原子写盘并严格校验 SHA-256
+3. 远端按序拉取：优先使用 DexGaugeAsset 的锁定版本，仅在清单提供镜像地址时回退。
+   下载过程原子写盘并严格校验 SHA-256
    （校验失败 fail-closed 并清理损坏临时文件）。
 """
 
@@ -116,7 +116,7 @@ def _download_atomic(url: str, dest: Path, *, expected_sha256: str, asset_id: st
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(dest.suffix + f".part.{os.getpid()}")
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "vtla-bench-arena/0.4.0"})
+        req = urllib.request.Request(url, headers={"User-Agent": "dexgauge-arena/0.4.0"})
         with urllib.request.urlopen(req, timeout=timeout_s) as resp, tmp.open("wb") as out:
             while True:
                 buf = resp.read(1024 * 1024)
@@ -193,7 +193,7 @@ def resolve_public_asset(
 
 
 class VTLAPublicUsdSource(_UsdSourceBase):
-    """符合 NVIDIA IsaacLab-Arena ``UsdSource`` 接口的 VTLA-Bench 公开资产加载器。"""
+    """符合 NVIDIA IsaacLab-Arena ``UsdSource`` 接口的 DexGauge 公开资产加载器。"""
 
     def __init__(
         self,

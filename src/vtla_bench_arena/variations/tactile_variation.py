@@ -1,7 +1,7 @@
 """将 Evolabs 触觉压阻响应扰动封装为 IsaacLab-Arena v0.4.0 ``RunTimeVariationBase``。
 
 设计要点：
-1. 严格遵守 ``VTLA-Bench tactile response dead-zone invariant`` 的物理死区不变量：
+1. 严格遵守 ``DexGauge tactile response dead-zone invariant`` 的物理死区不变量：
    凡低于触发阈（原始读数为 0）的 taxel，增益漂移、零偏、高斯噪声与坏点掩码
    均不得使其产生虚假非零读数。
 2. 4 维扰动向量 ``[gain_scale, baseline_offset_counts, noise_sigma_counts, dropout_prob]``

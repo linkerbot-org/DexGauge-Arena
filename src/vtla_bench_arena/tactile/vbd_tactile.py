@@ -1,6 +1,6 @@
 """纯标准上游 Newton 1.6.1 VBD 四面体硅胶触觉引擎（零 2D 高斯模糊，零自研 Newton 分支依赖）。
 
-核心物理模型与 ``VTLA-Bench VBD Neo-Hookean substrate model`` 保持完全同源：
+核心物理模型与 ``DexGauge VBD Neo-Hookean substrate model`` 保持完全同源：
 1. Gent 公式（邵氏 A 硬度 -> 杨氏模量）与拉梅常数 ``(k_mu, k_lambda)``；
 2. Smith et al. (2018) 稳定 Neo-Hookean 本构直接计算四面体硅胶垫对内层刚性 PCB 基板节点的
    弹性法向支撑反力（``sigma = 0``，不引入人为 2D 高斯平滑核）；
@@ -127,7 +127,7 @@ def load_vbd_pads_from_npz(
     rows: int = 12,
     cols: int = 6,
 ) -> dict[str, VbdPadGeometry]:
-    """从 VTLA-Bench ``l20_vbd_10fingers_medium.npz`` 加载真实五指四面体硅胶垫资产。"""
+    """从 DexGauge ``l20_vbd_10fingers_medium.npz`` 加载真实五指四面体硅胶垫资产。"""
     path = Path(npz_path)
     if not path.is_file():
         raise FileNotFoundError(f"vbd_bundle_missing:{path}")

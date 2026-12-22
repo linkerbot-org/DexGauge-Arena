@@ -13,7 +13,7 @@ from typing import Any
 from vtla_bench_arena.contracts import AR508_O6_RIGHT_JOINT_NAMES, ArenaContractError
 from vtla_bench_arena.tactile.arena_tactile import FINGER_ORDER, compute_contact_sensor_tactile_obs
 
-# 工作台世界位姿与初始关节角（与 VTLA-Bench AR5-08 + O6 reference pose 完全一致）
+# 工作台世界位姿与初始关节角（与 DexGauge AR5-08 + O6 reference pose 完全一致）
 ROOT_POS_W: tuple[float, float, float] = (0.09162102574554414, 0.16423707266369172, 0.0)
 ROOT_QUAT_XYZW: tuple[float, float, float, float] = (0.0, 0.0, -0.7071067811865474, 0.7071067811865476)
 LIFT_JOINT_POS: float = 0.196
