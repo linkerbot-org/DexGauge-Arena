@@ -17,11 +17,14 @@ AR508R_CUROBO_JOINT_NAMES: tuple[str, ...] = tuple(
 )
 
 
-def resolve_ar508_curobo_paths(repo_root: Path) -> tuple[Path, Path]:
+DEFAULT_REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+def resolve_ar508_curobo_paths(repo_root: Path | None = None) -> tuple[Path, Path]:
     """解析并返回 ``(ar5_08r_curobo_yaml, ar5_08r_kinematics_urdf)`` 的绝对路径。"""
-    root = Path(repo_root).resolve()
-    yaml_path = root / "packages/vtla_bench_arena/configs/curobo/ar5_08r_curobo.yaml"
-    urdf_path = root / "config/teleop/ar5_08r_kinematics.urdf"
+    root = Path(repo_root if repo_root is not None else DEFAULT_REPO_ROOT).resolve()
+    yaml_path = root / "configs/curobo/ar5_08r_curobo.yaml"
+    urdf_path = root / "configs/curobo/ar5_08r_kinematics.urdf"
     if not yaml_path.is_file():
         raise ArenaContractError("arena_curobo_yaml_missing", str(yaml_path))
     if not urdf_path.is_file():
@@ -29,20 +32,21 @@ def resolve_ar508_curobo_paths(repo_root: Path) -> tuple[Path, Path]:
     return yaml_path, urdf_path
 
 
-def build_ar508_curobo_robot_dict(repo_root: Path) -> dict[str, Any]:
+def build_ar508_curobo_robot_dict(repo_root: Path | None = None) -> dict[str, Any]:
     """读取模板 YAML 并注入解析后的仓库内 URDF 绝对路径（不写回磁盘）。"""
-    yaml_path, urdf_path = resolve_ar508_curobo_paths(repo_root)
+    root = Path(repo_root if repo_root is not None else DEFAULT_REPO_ROOT).resolve()
+    yaml_path, urdf_path = resolve_ar508_curobo_paths(root)
     doc = yaml.safe_load(yaml_path.read_text(encoding="utf-8"))
     if not isinstance(doc, dict) or "robot_cfg" not in doc:
         raise ArenaContractError("arena_curobo_yaml_invalid", str(yaml_path))
     kin = doc["robot_cfg"]["kinematics"]
     kin["urdf_path"] = str(urdf_path)
-    kin["asset_root_path"] = str(Path(repo_root).resolve())
+    kin["asset_root_path"] = str(root)
     return doc
 
 
 def register_ar508_curobo_cfg(
-    repo_root: Path,
+    repo_root: Path | None = None,
     *,
     embodiment_name: str = "evolabs_ar508_o6_right",
 ) -> Any:
@@ -75,8 +79,8 @@ def register_ar508_curobo_cfg(
 
 
 def check_ar508_ik_reachability(
-    repo_root: Path,
-    target_positions_base_m: Sequence[Sequence[float]],
+    repo_root: Path | None = None,
+    target_positions_base_m: Sequence[Sequence[float]] = (),
     *,
     target_quats_wxyz: Sequence[Sequence[float]] | None = None,
     position_threshold_m: float = 0.01,
@@ -89,7 +93,7 @@ def check_ar508_ik_reachability(
     except ImportError as exc:
         raise ArenaContractError(
             "curobo_not_installed",
-            "check_ar508_ik_reachability requires nvidia-curobo & isaaclab_arena_curobo inside simservice-arena:v0.4.0",
+            "check_ar508_ik_reachability requires nvidia-curobo & isaaclab_arena_curobo inside dexgauge-arena:v0.4.0",
         ) from exc
 
     curobo_cfg = register_ar508_curobo_cfg(repo_root)

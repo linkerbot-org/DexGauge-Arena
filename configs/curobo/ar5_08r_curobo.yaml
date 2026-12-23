@@ -3,7 +3,7 @@
 robot_cfg:
   kinematics:
     format_version: 2.0
-    urdf_path: "config/teleop/ar5_08r_kinematics.urdf"
+    urdf_path: "configs/curobo/ar5_08r_kinematics.urdf"
     asset_root_path: "."
     base_link: "AR5-5_08R-W4C4A6-ZY2_base"
     tool_frames:

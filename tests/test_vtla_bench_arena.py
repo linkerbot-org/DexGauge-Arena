@@ -250,3 +250,41 @@ def test_plugin_build_wires_scene_tuple_and_task_arguments(monkeypatch: pytest.M
     assert l20_env.name == L20_ENVIRONMENT_NAME
     assert l20_env.scene == "scene_obj"
     assert l20_env.task == ("task_obj", "target_obj", "bg_obj")
+
+
+def test_ar508_curobo_config_and_kinematics_urdf_resolution() -> None:
+    import xml.etree.ElementTree as ET
+
+    from vtla_bench_arena.kinematics.ar508_curobo import (
+        AR508R_CUROBO_BASE_LINK,
+        AR508R_CUROBO_EE_LINK,
+        AR508R_CUROBO_JOINT_NAMES,
+        build_ar508_curobo_robot_dict,
+        resolve_ar508_curobo_paths,
+    )
+
+    yaml_path, urdf_path = resolve_ar508_curobo_paths()
+    assert yaml_path == (REPO_ROOT / "configs/curobo/ar5_08r_curobo.yaml").resolve()
+    assert urdf_path == (REPO_ROOT / "configs/curobo/ar5_08r_kinematics.urdf").resolve()
+
+    robot_dict = build_ar508_curobo_robot_dict(REPO_ROOT)
+    kin = robot_dict["robot_cfg"]["kinematics"]
+    assert kin["urdf_path"] == str(urdf_path)
+    assert kin["asset_root_path"] == str(REPO_ROOT.resolve())
+    assert kin["base_link"] == AR508R_CUROBO_BASE_LINK
+    assert AR508R_CUROBO_EE_LINK in kin["tool_frames"]
+    assert tuple(kin["cspace"]["joint_names"]) == AR508R_CUROBO_JOINT_NAMES
+
+    urdf_root = ET.parse(urdf_path).getroot()
+    link_names = {el.attrib["name"] for el in urdf_root.findall("link")}
+    revolute_joints = [el.attrib["name"] for el in urdf_root.findall("joint") if el.attrib.get("type") == "revolute"]
+    assert AR508R_CUROBO_BASE_LINK in link_names
+    assert AR508R_CUROBO_EE_LINK in link_names
+    assert tuple(revolute_joints) == AR508R_CUROBO_JOINT_NAMES
+    assert not urdf_root.findall(".//mesh")
+
+    dockerfile_text = (REPO_ROOT / "docker/Dockerfile").read_text("utf-8")
+    assert "COPY --chown=isaaclab:isaaclab configs /workspace/vtla_bench_arena/configs" in dockerfile_text
+
+    license_first_line = (REPO_ROOT / "LICENSE").read_text("utf-8").splitlines()[0]
+    assert "Apache License" in license_first_line and not license_first_line.startswith("#")

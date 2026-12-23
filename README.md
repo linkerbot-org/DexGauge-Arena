@@ -1,5 +1,6 @@
 # LinkerBot DexGauge-Arena
 
+[![CI](https://github.com/linkerbot-org/DexGauge-Arena/actions/workflows/ci.yml/badge.svg)](https://github.com/linkerbot-org/DexGauge-Arena/actions/workflows/ci.yml)
 [![Benchmark](https://img.shields.io/badge/Benchmark-DexGauge-204E79)][benchmark]
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-bench.luban.tech-0f766e)][leaderboard]
 [![HF Assets](https://img.shields.io/badge/HF%20Assets-DexGaugeAsset-d97706)][assets]
@@ -7,7 +8,11 @@
 [![ModelScope](https://img.shields.io/badge/ModelScope-DexGaugeDataset-6366f1)][modelscope]
 [![License](https://img.shields.io/badge/License-Apache--2.0-green)](LICENSE)
 
-**DexGauge-Arena** connects [LinkerBot DexGauge][benchmark] to [NVIDIA Isaac Lab-Arena][upstream] through the `isaaclab_arena.plugins` entry point. It provides two tabletop environments for the ROKAE AR5-08 with LinkerHand O6 and L20 hands. Newton VBD simulates the deformation of the fingertip pads and the resulting tactile signals.
+<p align="center">
+  <b>English</b> | <a href="README.zh-CN.md">简体中文</a>
+</p>
+
+**DexGauge-Arena** connects [LinkerBot DexGauge][benchmark] to [NVIDIA Isaac Lab-Arena][upstream] through the `isaaclab_arena.plugins` entry point. It registers two tabletop environments for the ROKAE AR5-08 with LinkerHand O6 and L20 hands with simulated fingertip tactile sensing, alongside an upstream Newton VBD elastomer tactile solver and verification suite.
 
 Use the [main DexGauge repository][benchmark] for the seven benchmark tasks, policy baselines and [leaderboard][leaderboard] submissions.
 
@@ -91,9 +96,11 @@ docker run --rm --gpus all -e ACCEPT_EULA=Y \
 ### 3. Verify Newton VBD Elastomer Tactile on GPU
 
 ```bash
-docker run --rm --gpus all \
+docker run --rm --gpus all -e ACCEPT_EULA=Y \
+  --workdir /opt/arena \
+  --entrypoint /workspace/isaaclab/isaaclab.sh \
   dexgauge-arena:v0.4.0 \
-  python /workspace/vtla_bench_arena/scripts/verify_vbd_tactile_arena.py \
+  -p /workspace/vtla_bench_arena/scripts/verify_vbd_tactile_arena.py \
   --out-json /tmp/vbd_arena_verify.json
 ```
 

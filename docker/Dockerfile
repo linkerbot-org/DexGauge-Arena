@@ -15,6 +15,7 @@ RUN /opt/arena/docker/external_project/install_arena.sh
 COPY --chown=isaaclab:isaaclab pyproject.toml /workspace/vtla_bench_arena/pyproject.toml
 COPY --chown=isaaclab:isaaclab src /workspace/vtla_bench_arena/src
 COPY --chown=isaaclab:isaaclab assets /workspace/vtla_bench_arena/assets
+COPY --chown=isaaclab:isaaclab configs /workspace/vtla_bench_arena/configs
 COPY --chown=isaaclab:isaaclab scripts /workspace/vtla_bench_arena/scripts
 RUN /opt/arena/docker/external_project/install_package.sh --editable /workspace/vtla_bench_arena
 

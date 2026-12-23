@@ -1,0 +1,112 @@
+<?xml version="1.0"?>
+<!--
+  Kinematics-only 7-DoF URDF for ROKAE AR5-5_08R right arm.
+  All visual, collision, and inertial mesh references are omitted so cuRobo / Lula IK
+  solvers load pure link/joint topology, origins, axes, and joint limits directly.
+-->
+<robot name="AR5-5_08R-W4C4A6-ZY2">
+  <material name="black">
+    <color rgba="0.0 0.0 0.0 1.0" />
+  </material>
+  <material name="blue">
+    <color rgba="0.0 0.0 0.8 1.0" />
+  </material>
+  <material name="green">
+    <color rgba="0.0 0.8 0.0 1.0" />
+  </material>
+  <material name="grey">
+    <color rgba="0.2 0.2 0.2 1.0" />
+  </material>
+  <material name="orange">
+    <color rgba="1.0 0.423529411765 0.0392156862745 1.0" />
+  </material>
+  <material name="brown">
+    <color rgba="0.870588235294 0.811764705882 0.764705882353 1.0" />
+  </material>
+  <material name="red">
+    <color rgba="0.8 0.0 0.0 1.0" />
+  </material>
+  <material name="white">
+    <color rgba="1.0 1.0 1.0 1.0" />
+  </material>
+  <material name="Beige">
+    <color rgba="1.0 0.784 0.5765 1.0" />
+  </material>
+  <link name="world" />
+  <joint name="fixed" type="fixed">
+    <parent link="world" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_base" />
+  </joint>
+  <link name="AR5-5_08R-W4C4A6-ZY2_base">
+    </link>
+  <joint name="AR5-5_08R-W4C4A6-ZY2_joint_1" type="revolute">
+    <parent link="AR5-5_08R-W4C4A6-ZY2_base" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_link1" />
+    <limit effort="108" lower="-3.1067" upper="3.1067" velocity="3.0543261909900763" />
+    <axis xyz="0 0 1" />
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.0" />
+  </joint>
+  <link name="AR5-5_08R-W4C4A6-ZY2_link1">
+    </link>
+  <joint name="AR5-5_08R-W4C4A6-ZY2_joint_2" type="revolute">
+    <parent link="AR5-5_08R-W4C4A6-ZY2_link1" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_link2" />
+    <limit effort="108" lower="-2.0944" upper="2.0944" velocity="3.0543261909900763" />
+    <axis xyz="0 1 0" />
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.1745" />
+  </joint>
+  <link name="AR5-5_08R-W4C4A6-ZY2_link2">
+    </link>
+  <joint name="AR5-5_08R-W4C4A6-ZY2_joint_3" type="revolute">
+    <parent link="AR5-5_08R-W4C4A6-ZY2_link2" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_link3" />
+    <limit effort="66" lower="-3.1067" upper="3.1067" velocity="4.71238898038469" />
+    <axis xyz="0 0 1" />
+    <origin rpy="0 0 0" xyz="0.0 0.0 0.332" />
+  </joint>
+  <link name="AR5-5_08R-W4C4A6-ZY2_link3">
+    </link>
+  <joint name="AR5-5_08R-W4C4A6-ZY2_joint_4" type="revolute">
+    <parent link="AR5-5_08R-W4C4A6-ZY2_link3" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_link4" />
+    <limit effort="66" lower="-1.0472" upper="2.5307" velocity="5.235987755982989" />
+    <axis xyz="0 1 0" />
+    <origin rpy="0 0 0" xyz="0.0105 0.0 0.0" />
+  </joint>
+  <link name="AR5-5_08R-W4C4A6-ZY2_link4">
+    </link>
+  <joint name="AR5-5_08R-W4C4A6-ZY2_joint_5" type="revolute">
+    <parent link="AR5-5_08R-W4C4A6-ZY2_link4" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_link5" />
+    <limit effort="19" lower="-3.1067" upper="3.1067" velocity="4.1887902047863905" />
+    <axis xyz="0 0 1" />
+    <origin rpy="0 0 0" xyz="-0.0105 0.0 0.278" />
+  </joint>
+  <link name="AR5-5_08R-W4C4A6-ZY2_link5">
+    </link>
+  <joint name="AR5-5_08R-W4C4A6-ZY2_joint_6" type="revolute">
+    <parent link="AR5-5_08R-W4C4A6-ZY2_link5" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_link6" />
+    <limit effort="19" lower="-0.9599" upper="0.9599" velocity="4.1887902047863905" />
+    <axis xyz="0 1 0" />
+    <origin rpy="0.0 0.0 0" xyz="0.0 0.0 0.0" />
+  </joint>
+  <link name="AR5-5_08R-W4C4A6-ZY2_link6">
+    </link>
+  <joint name="AR5-5_08R-W4C4A6-ZY2_joint_7" type="revolute">
+    <parent link="AR5-5_08R-W4C4A6-ZY2_link6" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_link7" />
+    <limit effort="19" lower="-0.9599" upper="0.9599" velocity="4.1887902047863905" />
+    <axis xyz="1 0 0" />
+    <origin rpy="0.0 0.0 0" xyz="0.0 0.0 0.0" />
+  </joint>
+  <link name="AR5-5_08R-W4C4A6-ZY2_link7">
+    </link>
+  <link name="AR5-5_08R-W4C4A6-ZY2_flan_link">
+    </link>
+  <joint name="AR5-5_08R-W4C4A6-ZY2_flan_joint" type="fixed">
+    <parent link="AR5-5_08R-W4C4A6-ZY2_link7" />
+    <child link="AR5-5_08R-W4C4A6-ZY2_flan_link" />
+    <origin rpy="0 0 0" xyz="0 0 0.09" />
+  </joint>
+</robot>
