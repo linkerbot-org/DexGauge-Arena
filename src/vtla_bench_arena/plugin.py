@@ -50,9 +50,8 @@ class VTLABenchAR508O6Cfg(_ArenaEnvironmentCfgBase):
 
     manifest_path: str = ""
     tactile_backend: str = "vbd"
-    enable_cameras: bool = True
+    enable_cameras: bool = False
     tactile_mask_mode: str = "intact"
-    seed: int = 42
 
 
 @dataclass
@@ -64,7 +63,6 @@ class VTLABenchAR508L20Cfg(_ArenaEnvironmentCfgBase):
     tactile_backend: str = "vbd"
     enable_cameras: bool = False
     tactile_mask_mode: str = "intact"
-    seed: int = 42
 
 
 def validate_plugin_cfg(cfg: VTLABenchAR508O6Cfg | VTLABenchAR508L20Cfg) -> None:
@@ -92,12 +90,12 @@ class VTLABenchAR508O6Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508O6C
     """DexGauge AR5-08 + O6 tabletop grasp environment factory."""
 
     name: str = ENVIRONMENT_NAME
+    _legacy_argparse_cfg_type = VTLABenchAR508O6Cfg
 
     def build(self, cfg: VTLABenchAR508O6Cfg) -> Any:
         """Build the ``IsaacLabArenaEnvironment`` instance from config."""
         validate_plugin_cfg(cfg)
         from isaaclab_arena.environments.isaaclab_arena_environment import IsaacLabArenaEnvironment
-        from isaaclab_arena.scene.scene import Scene
 
         from vtla_bench_arena.embodiments.ar508_o6_embodiment import build_ar508_o6_right_embodiment
         from vtla_bench_arena.remote_assets import PublicAssetManifest, VTLAPublicUsdSource
@@ -112,12 +110,15 @@ class VTLABenchAR508O6Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508O6C
             enable_cameras=bool(cfg.enable_cameras),
             masked_tactile=(cfg.tactile_mask_mode == "masked"),
         )
-        scene_bundle = build_evolabs_tabletop_scene()
-        task = build_ar508_tabletop_grasp_task()
+        scene, background, target = build_evolabs_tabletop_scene()
+        task = build_ar508_tabletop_grasp_task(
+            target_object=target,
+            background_scene=background,
+        )
         return IsaacLabArenaEnvironment(
             name=self.name,
             embodiment=embodiment,
-            scene=Scene(assets=list(scene_bundle["assets"])),
+            scene=scene,
             task=task,
         )
 
@@ -127,12 +128,12 @@ class VTLABenchAR508L20Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508L2
     """DexGauge AR5-08 + L20 bimanual 46-DoF tabletop grasp environment factory."""
 
     name: str = L20_ENVIRONMENT_NAME
+    _legacy_argparse_cfg_type = VTLABenchAR508L20Cfg
 
     def build(self, cfg: VTLABenchAR508L20Cfg) -> Any:
         """Build the bimanual L20 ``IsaacLabArenaEnvironment`` instance from config."""
         validate_plugin_cfg(cfg)
         from isaaclab_arena.environments.isaaclab_arena_environment import IsaacLabArenaEnvironment
-        from isaaclab_arena.scene.scene import Scene
 
         from vtla_bench_arena.embodiments.ar508_l20_embodiment import build_ar508_l20_embodiment
         from vtla_bench_arena.remote_assets import PublicAssetManifest, VTLAPublicUsdSource
@@ -148,12 +149,15 @@ class VTLABenchAR508L20Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508L2
             enable_cameras=bool(cfg.enable_cameras),
             masked_tactile=(cfg.tactile_mask_mode == "masked"),
         )
-        scene_bundle = build_evolabs_tabletop_scene()
-        task = build_ar508_tabletop_grasp_task()
+        scene, background, target = build_evolabs_tabletop_scene()
+        task = build_ar508_tabletop_grasp_task(
+            target_object=target,
+            background_scene=background,
+        )
         return IsaacLabArenaEnvironment(
             name=self.name,
             embodiment=embodiment,
-            scene=Scene(assets=list(scene_bundle["assets"])),
+            scene=scene,
             task=task,
         )
 

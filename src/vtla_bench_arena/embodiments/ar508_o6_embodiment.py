@@ -286,7 +286,6 @@ def build_ar508_o6_right_embodiment(
                 concatenate_observation_terms=False,
                 arm_mode=ArmMode.SINGLE_ARM,
             )
-            self.workcell_spec = spec
             self.scene_config = AR508O6SceneCfg()
             self.camera_config = AR508O6CameraCfg()
             self.camera_config.set_use_tiled_camera(True)

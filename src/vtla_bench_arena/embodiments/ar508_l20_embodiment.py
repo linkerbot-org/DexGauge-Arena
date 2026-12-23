@@ -258,13 +258,13 @@ def build_ar508_l20_embodiment(
 
     class AR508L20Embodiment(EmbodimentBase):
         registry_name = f"ar508_l20_{mode}"
-        default_arm_mode = ArmMode.BOTH if mode == "bimanual" else ArmMode.RIGHT
+        default_arm_mode = ArmMode.DUAL_ARM if mode == "bimanual" else ArmMode.RIGHT
 
         def __init__(self) -> None:
             super().__init__(enable_cameras=enable_cameras, arm_mode=self.default_arm_mode)
             self.scene_config = AR508L20SceneCfg()
             self.action_config = AR508L20ActionsCfg()
             self.observation_config = AR508L20ObservationsCfg()
-            self.variations["tactile_response"] = create_tactile_response_variation(asset_name="robot")
+            self.add_variation(create_tactile_response_variation(self.name, enabled=False))
 
     return AR508L20Embodiment()

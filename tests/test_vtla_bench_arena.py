@@ -24,7 +24,9 @@ from vtla_bench_arena.plugin import (
     L20_ENVIRONMENT_NAME,
     PLUGIN_NAME,
     VTLABenchAR508L20Cfg,
+    VTLABenchAR508L20Environment,
     VTLABenchAR508O6Cfg,
+    VTLABenchAR508O6Environment,
     register_vtla_bench_plugin,
     validate_plugin_cfg,
 )
@@ -185,3 +187,66 @@ def test_remote_usd_source_download_fallback_and_sha256_check(tmp_path: Path) ->
     finally:
         server.shutdown()
         server.server_close()
+
+
+def test_plugin_build_wires_scene_tuple_and_task_arguments(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    import inspect
+    import sys
+    from types import ModuleType, SimpleNamespace
+
+    import vtla_bench_arena.embodiments.ar508_l20_embodiment as l20_mod
+    import vtla_bench_arena.embodiments.ar508_o6_embodiment as o6_mod
+    import vtla_bench_arena.remote_assets as remote_mod
+    import vtla_bench_arena.scenes.tabletop_scene as scene_mod
+    import vtla_bench_arena.tasks.tabletop_grasp_task as task_mod
+
+    assert VTLABenchAR508O6Environment._legacy_argparse_cfg_type is VTLABenchAR508O6Cfg
+    assert VTLABenchAR508L20Environment._legacy_argparse_cfg_type is VTLABenchAR508L20Cfg
+
+    dummy_usd = tmp_path / "robot.usd"
+    dummy_usd.write_bytes(b"usd")
+    monkeypatch.setattr(remote_mod.VTLAPublicUsdSource, "to_local_usd_path", lambda self: str(dummy_usd))
+
+    real_scene_sig = inspect.signature(scene_mod.build_evolabs_tabletop_scene)
+    real_task_sig = inspect.signature(task_mod.build_ar508_tabletop_grasp_task)
+    real_o6_sig = inspect.signature(o6_mod.build_ar508_o6_right_embodiment)
+    real_l20_sig = inspect.signature(l20_mod.build_ar508_l20_embodiment)
+
+    def _fake_scene(*args, **kwargs):
+        real_scene_sig.bind(*args, **kwargs)
+        return ("scene_obj", "bg_obj", "target_obj")
+
+    def _fake_task(*args, **kwargs):
+        bound = real_task_sig.bind(*args, **kwargs)
+        return ("task_obj", bound.arguments["target_object"], bound.arguments["background_scene"])
+
+    def _fake_o6(*args, **kwargs):
+        real_o6_sig.bind(*args, **kwargs)
+        return "o6_embodiment"
+
+    def _fake_l20(*args, **kwargs):
+        real_l20_sig.bind(*args, **kwargs)
+        return "l20_embodiment"
+
+    monkeypatch.setattr(scene_mod, "build_evolabs_tabletop_scene", _fake_scene)
+    monkeypatch.setattr(task_mod, "build_ar508_tabletop_grasp_task", _fake_task)
+    monkeypatch.setattr(o6_mod, "build_ar508_o6_right_embodiment", _fake_o6)
+    monkeypatch.setattr(l20_mod, "build_ar508_l20_embodiment", _fake_l20)
+
+    arena_pkg = ModuleType("isaaclab_arena")
+    envs_pkg = ModuleType("isaaclab_arena.environments")
+    env_mod = ModuleType("isaaclab_arena.environments.isaaclab_arena_environment")
+    env_mod.IsaacLabArenaEnvironment = lambda **kw: SimpleNamespace(**kw)  # type: ignore[attr-defined]
+    monkeypatch.setitem(sys.modules, "isaaclab_arena", arena_pkg)
+    monkeypatch.setitem(sys.modules, "isaaclab_arena.environments", envs_pkg)
+    monkeypatch.setitem(sys.modules, "isaaclab_arena.environments.isaaclab_arena_environment", env_mod)
+
+    o6_env = VTLABenchAR508O6Environment().build(VTLABenchAR508O6Cfg())
+    assert o6_env.name == ENVIRONMENT_NAME
+    assert o6_env.scene == "scene_obj"
+    assert o6_env.task == ("task_obj", "target_obj", "bg_obj")
+
+    l20_env = VTLABenchAR508L20Environment().build(VTLABenchAR508L20Cfg())
+    assert l20_env.name == L20_ENVIRONMENT_NAME
+    assert l20_env.scene == "scene_obj"
+    assert l20_env.task == ("task_obj", "target_obj", "bg_obj")
