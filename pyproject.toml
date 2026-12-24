@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vtla-bench-arena"
 version = "0.4.0"
-description = "DexGauge-Arena brings LinkerHand O6 and L20 dexterous manipulation to NVIDIA Isaac Lab-Arena with Newton VBD tactile sensing."
+description = "DexGauge-Arena brings LinkerHand O6, L20, and O30 dexterous manipulation to NVIDIA Isaac Lab-Arena with Newton VBD tactile sensing."
 readme = "README.md"
 license = { text = "Apache-2.0" }
 requires-python = ">=3.12,<3.13"

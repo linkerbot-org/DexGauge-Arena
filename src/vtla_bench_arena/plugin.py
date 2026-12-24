@@ -2,8 +2,8 @@
 
 Declared under ``[project.entry-points."isaaclab_arena.plugins"]`` in ``pyproject.toml``,
 allowing Arena runners (``policy_runner.py``, ``experiment_runner.py``) to discover
-``vtla_ar508_o6_tabletop`` and ``vtla_ar508_l20_tabletop`` without modifying upstream
-Isaac Lab-Arena.
+``vtla_ar508_o6_tabletop``, ``vtla_ar508_l20_tabletop``, and ``vtla_ar508_o30_tabletop``
+without modifying upstream Isaac Lab-Arena.
 """
 
 from __future__ import annotations
@@ -17,6 +17,7 @@ from typing import Any
 PLUGIN_NAME = "vtla_bench"
 ENVIRONMENT_NAME = "vtla_ar508_o6_tabletop"
 L20_ENVIRONMENT_NAME = "vtla_ar508_l20_tabletop"
+O30_ENVIRONMENT_NAME = "vtla_ar508_o30_tabletop"
 SUPPORTED_TACTILE_BACKENDS = ("vbd", "gaussian_proxy")
 DEFAULT_MANIFEST_PATH = Path(__file__).resolve().parents[2] / "assets" / "public_assets.lock.json"
 
@@ -65,7 +66,20 @@ class VTLABenchAR508L20Cfg(_ArenaEnvironmentCfgBase):
     tactile_mask_mode: str = "intact"
 
 
-def validate_plugin_cfg(cfg: VTLABenchAR508O6Cfg | VTLABenchAR508L20Cfg) -> None:
+@dataclass
+class VTLABenchAR508O30Cfg(_ArenaEnvironmentCfgBase):
+    """Configuration for the DexGauge AR5-08 + O30 54-DoF bimanual dexterous tabletop environment."""
+
+    manifest_path: str = ""
+    mode: str = "bimanual"
+    tactile_backend: str = "vbd"
+    enable_cameras: bool = False
+    tactile_mask_mode: str = "intact"
+
+
+def validate_plugin_cfg(
+    cfg: VTLABenchAR508O6Cfg | VTLABenchAR508L20Cfg | VTLABenchAR508O30Cfg,
+) -> None:
     """Validate plugin configuration parameters (fail-closed)."""
     if cfg.tactile_backend not in SUPPORTED_TACTILE_BACKENDS:
         raise ValueError(f"unsupported_tactile_backend:{cfg.tactile_backend}")
@@ -73,6 +87,8 @@ def validate_plugin_cfg(cfg: VTLABenchAR508O6Cfg | VTLABenchAR508L20Cfg) -> None
         raise ValueError(f"unsupported_tactile_mask_mode:{cfg.tactile_mask_mode}")
     if isinstance(cfg, VTLABenchAR508L20Cfg) and cfg.mode not in ("bimanual", "right"):
         raise ValueError(f"unsupported_l20_mode:{cfg.mode}")
+    if isinstance(cfg, VTLABenchAR508O30Cfg) and cfg.mode not in ("bimanual", "right"):
+        raise ValueError(f"unsupported_o30_mode:{cfg.mode}")
 
 
 def resolve_manifest_path(explicit: str | Path | None = None) -> Path:
@@ -162,14 +178,54 @@ class VTLABenchAR508L20Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508L2
         )
 
 
+@_register_environment
+class VTLABenchAR508O30Environment(_ArenaEnvironmentFactoryBase[VTLABenchAR508O30Cfg]):
+    """DexGauge AR5-08 + O30 bimanual 54-DoF tabletop grasp environment factory."""
+
+    name: str = O30_ENVIRONMENT_NAME
+    _legacy_argparse_cfg_type = VTLABenchAR508O30Cfg
+
+    def build(self, cfg: VTLABenchAR508O30Cfg) -> Any:
+        """Build the bimanual O30 ``IsaacLabArenaEnvironment`` instance from config."""
+        validate_plugin_cfg(cfg)
+        from isaaclab_arena.environments.isaaclab_arena_environment import IsaacLabArenaEnvironment
+
+        from vtla_bench_arena.embodiments.ar508_o30_embodiment import build_ar508_o30_embodiment
+        from vtla_bench_arena.remote_assets import PublicAssetManifest, VTLAPublicUsdSource
+        from vtla_bench_arena.scenes.tabletop_scene import build_evolabs_tabletop_scene
+        from vtla_bench_arena.tasks.tabletop_grasp_task import build_ar508_tabletop_grasp_task
+
+        manifest = PublicAssetManifest.load(resolve_manifest_path(cfg.manifest_path or None))
+        robot_usd = Path(VTLAPublicUsdSource(manifest.get("ar508_o30_bimanual")).to_local_usd_path())
+
+        embodiment = build_ar508_o30_embodiment(
+            robot_usd_path=robot_usd,
+            mode=cfg.mode,
+            enable_cameras=bool(cfg.enable_cameras),
+            masked_tactile=(cfg.tactile_mask_mode == "masked"),
+        )
+        scene, background, target = build_evolabs_tabletop_scene()
+        task = build_ar508_tabletop_grasp_task(
+            target_object=target,
+            background_scene=background,
+        )
+        return IsaacLabArenaEnvironment(
+            name=self.name,
+            embodiment=embodiment,
+            scene=scene,
+            task=task,
+        )
+
+
 def register_vtla_bench_plugin() -> dict[str, Any]:
     """Return DexGauge plugin metadata and Arena registration status."""
     return {
         "plugin": PLUGIN_NAME,
         "environment": ENVIRONMENT_NAME,
-        "environments": (ENVIRONMENT_NAME, L20_ENVIRONMENT_NAME),
+        "environments": (ENVIRONMENT_NAME, L20_ENVIRONMENT_NAME, O30_ENVIRONMENT_NAME),
         "tactile_backends": SUPPORTED_TACTILE_BACKENDS,
         "registered": _ARENA_PLUGIN_AVAILABLE,
         "environment_cls": VTLABenchAR508O6Environment,
         "l20_environment_cls": VTLABenchAR508L20Environment,
+        "o30_environment_cls": VTLABenchAR508O30Environment,
     }
