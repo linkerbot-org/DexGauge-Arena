@@ -1,6 +1,6 @@
 # LinkerBot DexGauge-Arena
 
-[![arXiv](https://img.shields.io/badge/arXiv-2612.38303-b31b1b.svg)][paper]
+[![arXiv](https://img.shields.io/badge/arXiv-2612.38303-b31b1b.svg)][paper-abs]
 [![CI](https://github.com/linkerbot-org/DexGauge-Arena/actions/workflows/ci.yml/badge.svg)](https://github.com/linkerbot-org/DexGauge-Arena/actions/workflows/ci.yml)
 [![Benchmark](https://img.shields.io/badge/Benchmark-DexGauge-204E79)][benchmark]
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-bench.luban.tech-0f766e)][leaderboard]
@@ -113,7 +113,7 @@ PYTHONPATH=src pytest -q tests/
 
 ## 引用方式
 
-如果 **DexGauge-Arena** 或 **LinkerBot DexGauge** 对你的研究有所帮助，欢迎引用我们的论文（[arXiv PDF][paper] · [arXiv 摘要页][paper-abs]）：
+如果 **DexGauge-Arena** 或 **LinkerBot DexGauge** 对你的研究有所帮助，欢迎引用我们的论文（[arXiv 摘要页][paper-abs] · [arXiv PDF][paper]）：
 
 **作者：** Langyong Shi, Pengfei Wang, Runru Zhang, Chengjin Pi, Yulong Zhao, Zhengxu Hou, Shuo Gao, Wenli Li, Lingfei Liao, Qiangang Zhu, Wei Cheng, Chaojie Dong, Xinyi Quan, Zixin Ye, Yongchao Huang, Chunle Gao, Yi He, Yuhang Li, Tongyu Wei, Zhiyu Sun, Huaxia Xia, Xiaoxiao Hu*
 
@@ -134,7 +134,7 @@ PYTHONPATH=src pytest -q tests/
 本项目采用 [Apache License 2.0](LICENSE) 开源协议。
 
 [paper]: https://arxiv.org/pdf/2612.38303
-[paper-abs]: https://arxiv.org/abs/2612.38303
+[paper-abs]: https://arxiv.org/abs/2612.38303?context=cs.RO
 [benchmark]: https://github.com/linkerbot-org/DexGauge
 [leaderboard]: https://bench.luban.tech
 [assets]: https://huggingface.co/datasets/luban-arena/DexGaugeAsset

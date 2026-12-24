@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.urls]
-Paper = "https://arxiv.org/pdf/2612.38303"
+Paper = "https://arxiv.org/abs/2612.38303?context=cs.RO"
 Repository = "https://github.com/linkerbot-org/DexGauge-Arena"
 Benchmark = "https://github.com/linkerbot-org/DexGauge"
 Leaderboard = "https://bench.luban.tech"
