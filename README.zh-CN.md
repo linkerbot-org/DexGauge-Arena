@@ -1,5 +1,6 @@
 # LinkerBot DexGauge-Arena
 
+[![arXiv](https://img.shields.io/badge/arXiv-2612.38303-b31b1b.svg)][paper]
 [![CI](https://github.com/linkerbot-org/DexGauge-Arena/actions/workflows/ci.yml/badge.svg)](https://github.com/linkerbot-org/DexGauge-Arena/actions/workflows/ci.yml)
 [![Benchmark](https://img.shields.io/badge/Benchmark-DexGauge-204E79)][benchmark]
 [![Leaderboard](https://img.shields.io/badge/Leaderboard-bench.luban.tech-0f766e)][leaderboard]
@@ -110,10 +111,30 @@ docker run --rm --gpus all -e ACCEPT_EULA=Y \
 PYTHONPATH=src pytest -q tests/
 ```
 
+## 引用方式
+
+如果 **DexGauge-Arena** 或 **LinkerBot DexGauge** 对你的研究有所帮助，欢迎引用我们的论文（[arXiv PDF][paper] · [arXiv 摘要页][paper-abs]）：
+
+**作者：** Langyong Shi, Pengfei Wang, Runru Zhang, Chengjin Pi, Yulong Zhao, Zhengxu Hou, Shuo Gao, Wenli Li, Lingfei Liao, Qiangang Zhu, Wei Cheng, Chaojie Dong, Xinyi Quan, Zixin Ye, Yongchao Huang, Chunle Gao, Yi He, Yuhang Li, Tongyu Wei, Zhiyu Sun, Huaxia Xia, Xiaoxiao Hu*
+
+```bibtex
+@misc{shi2026dexgauge,
+  title         = {DexGauge: Benchmarking Dexterous Manipulation Beyond Task Success},
+  author        = {Shi, Langyong and Wang, Pengfei and Zhang, Runru and Pi, Chengjin and Zhao, Yulong and Hou, Zhengxu and Gao, Shuo and Li, Wenli and Liao, Lingfei and Zhu, Qiangang and Cheng, Wei and Dong, Chaojie and Quan, Xinyi and Ye, Zixin and Huang, Yongchao and Gao, Chunle and He, Yi and Li, Yuhang and Wei, Tongyu and Sun, Zhiyu and Xia, Huaxia and Hu, Xiaoxiao},
+  year          = {2026},
+  eprint        = {2612.38303},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.38303}
+}
+```
+
 ## 开源协议
 
 本项目采用 [Apache License 2.0](LICENSE) 开源协议。
 
+[paper]: https://arxiv.org/pdf/2612.38303
+[paper-abs]: https://arxiv.org/abs/2612.38303
 [benchmark]: https://github.com/linkerbot-org/DexGauge
 [leaderboard]: https://bench.luban.tech
 [assets]: https://huggingface.co/datasets/luban-arena/DexGaugeAsset
