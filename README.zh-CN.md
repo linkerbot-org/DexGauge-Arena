@@ -40,14 +40,14 @@
 
 | 任务 | 标识 | AR5-08 + L20（根目录） | AR5-08 + O6（`o6/`） | AR5-08 + O30（`o30/`） | 任务说明 |
 |---|---|---:|---:|---:|---|
-| `S1` | `s1_grasp_slip_recovery` | 50 eps (2.94 GB) | 50 eps (2.49 GB) | 50 eps (6.15 GB) | 负载冲击下防滑恢复抓取 |
-| `S2` | `s2_inhand_reorient` | 50 eps (3.52 GB) | 50 eps (2.94 GB) | 50 eps (6.53 GB) | 掌心朝下手内重定向 |
-| `S3` | `s3_blind_insertion` | 50 eps (4.00 GB) | 50 eps (3.24 GB) | 50 eps (8.87 GB) | 视觉遮挡盲态孔轴装配 |
-| `S4` | `s4_bimanual_screw` | 50 eps (9.05 GB) | 50 eps (6.28 GB) | 50 eps (11.17 GB) | 双臂协同旋拧瓶盖 |
-| `S5` | `s5_tactile_handover` | 50 eps (6.60 GB) | 50 eps (5.42 GB) | 50 eps (10.19 GB) | 双臂触觉引导物体交接 |
-| `S6` | `s6_vbd_cup_stack` | 50 eps (4.78 GB) | 50 eps (2.04 GB) | 50 eps (7.84 GB) | 柔性纸杯无损套叠 |
-| `S7` | `s7_vbd_blind_ball_grasp` | 50 eps (3.00 GB) | 50 eps (1.23 GB) | 50 eps (4.68 GB) | 盲态柔性小球抓取 |
-| **合计** | **7 个任务** | **350 eps (33.90 GB)** | **350 eps (23.64 GB)** | **350 eps (55.43 GB)** | **共 1,050 条轨迹（112.97 GB）** |
+| `S1` | `s1_grasp_slip_recovery` | 50 eps (2.94 GB) | 50 eps (2.47 GB) | 50 eps (6.15 GB) | 负载冲击下防滑恢复抓取 |
+| `S2` | `s2_inhand_reorient` | 50 eps (3.52 GB) | 50 eps (2.83 GB) | 50 eps (6.53 GB) | 掌心朝下手内重定向 |
+| `S3` | `s3_blind_insertion` | 50 eps (4.00 GB) | 50 eps (3.44 GB) | 50 eps (8.87 GB) | 视觉遮挡盲态孔轴装配 |
+| `S4` | `s4_bimanual_screw` | 50 eps (9.05 GB) | 50 eps (6.49 GB) | 50 eps (11.17 GB) | 双臂协同旋拧瓶盖 |
+| `S5` | `s5_tactile_handover` | 50 eps (6.60 GB) | 50 eps (5.47 GB) | 50 eps (10.19 GB) | 双臂触觉引导物体交接 |
+| `S6` | `s6_vbd_cup_stack` | 50 eps (4.78 GB) | 50 eps (1.74 GB) | 50 eps (7.84 GB) | 柔性纸杯无损套叠 |
+| `S7` | `s7_vbd_blind_ball_grasp` | 50 eps (3.00 GB) | 50 eps (1.25 GB) | 50 eps (4.68 GB) | 盲态柔性小球抓取 |
+| **合计** | **7 个任务** | **350 eps (33.90 GB)** | **350 eps (23.69 GB)** | **350 eps (55.43 GB)** | **共 1,050 条轨迹（113.02 GB）** |
 
 ```bash
 # 从 Hugging Face 下载

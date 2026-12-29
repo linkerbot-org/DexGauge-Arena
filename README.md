@@ -40,14 +40,14 @@ Use the [main DexGauge repository][benchmark] for the seven benchmark tasks, pol
 
 | Task | Slug | AR5-08 + L20 (root) | AR5-08 + O6 (`o6/`) | AR5-08 + O30 (`o30/`) | Description |
 |---|---|---:|---:|---:|---|
-| `S1` | `s1_grasp_slip_recovery` | 50 eps (2.94 GB) | 50 eps (2.49 GB) | 50 eps (6.15 GB) | Slip Recovery Under Load Shock |
-| `S2` | `s2_inhand_reorient` | 50 eps (3.52 GB) | 50 eps (2.94 GB) | 50 eps (6.53 GB) | Palm-Down In-Hand Reorientation |
-| `S3` | `s3_blind_insertion` | 50 eps (4.00 GB) | 50 eps (3.24 GB) | 50 eps (8.87 GB) | Blackout Peg-in-Hole Insertion |
-| `S4` | `s4_bimanual_screw` | 50 eps (9.05 GB) | 50 eps (6.28 GB) | 50 eps (11.17 GB) | Bimanual Screw-Top Lid Unscrewing |
-| `S5` | `s5_tactile_handover` | 50 eps (6.60 GB) | 50 eps (5.42 GB) | 50 eps (10.19 GB) | Bimanual Tactile Object Handover |
-| `S6` | `s6_vbd_cup_stack` | 50 eps (4.78 GB) | 50 eps (2.04 GB) | 50 eps (7.84 GB) | Deformable Craft Cup Nesting |
-| `S7` | `s7_vbd_blind_ball_grasp` | 50 eps (3.00 GB) | 50 eps (1.23 GB) | 50 eps (4.68 GB) | Blind Deformable Ball Grasp |
-| **Total** | **7 tasks** | **350 eps (33.90 GB)** | **350 eps (23.64 GB)** | **350 eps (55.43 GB)** | **1,050 episodes (112.97 GB total)** |
+| `S1` | `s1_grasp_slip_recovery` | 50 eps (2.94 GB) | 50 eps (2.47 GB) | 50 eps (6.15 GB) | Slip Recovery Under Load Shock |
+| `S2` | `s2_inhand_reorient` | 50 eps (3.52 GB) | 50 eps (2.83 GB) | 50 eps (6.53 GB) | Palm-Down In-Hand Reorientation |
+| `S3` | `s3_blind_insertion` | 50 eps (4.00 GB) | 50 eps (3.44 GB) | 50 eps (8.87 GB) | Blackout Peg-in-Hole Insertion |
+| `S4` | `s4_bimanual_screw` | 50 eps (9.05 GB) | 50 eps (6.49 GB) | 50 eps (11.17 GB) | Bimanual Screw-Top Lid Unscrewing |
+| `S5` | `s5_tactile_handover` | 50 eps (6.60 GB) | 50 eps (5.47 GB) | 50 eps (10.19 GB) | Bimanual Tactile Object Handover |
+| `S6` | `s6_vbd_cup_stack` | 50 eps (4.78 GB) | 50 eps (1.74 GB) | 50 eps (7.84 GB) | Deformable Craft Cup Nesting |
+| `S7` | `s7_vbd_blind_ball_grasp` | 50 eps (3.00 GB) | 50 eps (1.25 GB) | 50 eps (4.68 GB) | Blind Deformable Ball Grasp |
+| **Total** | **7 tasks** | **350 eps (33.90 GB)** | **350 eps (23.69 GB)** | **350 eps (55.43 GB)** | **1,050 episodes (113.02 GB total)** |
 
 ```bash
 # Download from Hugging Face
